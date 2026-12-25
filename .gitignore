@@ -21,3 +21,11 @@ venv/
 #flask
 instance/
 .webassets-cache/
+
+# Terraform local state and credentials
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+crash.log

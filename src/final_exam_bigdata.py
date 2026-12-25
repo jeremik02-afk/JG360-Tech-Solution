@@ -63,7 +63,7 @@ def main():
         return
 
     if "--ci" in sys.argv:
-        option = "S"
+        option = "N"
     else:
         option = input("\n¿Desea subir el dataset a MongoDB? (S/N): ").strip().upper()
 
@@ -79,8 +79,6 @@ def main():
 
         loader.connect()
 
-        loader.collection.drop()
-        print("\nColección limpiada.")
 
         loader.load_in_batches(df)
 

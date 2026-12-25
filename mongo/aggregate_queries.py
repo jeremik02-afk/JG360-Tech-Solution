@@ -31,7 +31,7 @@ class MongoAggregate:
 
     def find_high_value_transactions(self, collection):
 
-        query = {"amount": {"$gt": 500}, "status": "COMPLETED"}
+        query = {"amount": {"$gte": 500}, "status": "COMPLETED"}
 
         projection = {
             "_id": 0,

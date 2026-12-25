@@ -141,8 +141,6 @@ def run_mongo():
 
         loader.connect()
 
-        loader.collection.drop()
-        print("\nColección limpiada.")
 
         loader.load_in_batches(df)
 
@@ -218,4 +216,4 @@ def run_mongo_aggregate():
 
 if __name__ == "__main__":
 
-    app.run(debug=True)
+    app.run(host="127.0.0.1", debug=False)
