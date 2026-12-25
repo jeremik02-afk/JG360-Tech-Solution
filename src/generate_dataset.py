@@ -1,3 +1,4 @@
+import argparse
 import os
 import random
 from datetime import datetime, timedelta
@@ -6,11 +7,13 @@ import numpy as np
 import pandas as pd
 
 
-def generate_dataset():
+def generate_dataset(n=1_000_000):
+    if n < 1:
+        raise ValueError('n must be positive')
+    os.makedirs('data', exist_ok=True)
 
     random.seed(7)
     np.random.seed(7)
-    n = 1_000_000
 
     canales = ["APP", "WEB", "AGENTE", "ATM"]
 
@@ -114,8 +117,10 @@ def generate_dataset():
 
         print(f"Lote escrito hasta registro {min(inicio+chunk_size, n+1)-1}")
 
-    print("Dataset listo: ~1,000,000 de registros en transacciones_novapay.csv")
+    print(f"Dataset listo: {n:,} registros base en transacciones_novapay.csv")
 
 
 if __name__ == "__main__":
-    generate_dataset()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--rows', type=int, default=1_000_000)
+    generate_dataset(parser.parse_args().rows)

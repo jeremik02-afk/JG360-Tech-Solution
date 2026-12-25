@@ -139,6 +139,7 @@ class DataQualityValidator:
         """
         results = []
         critical_failures = 0
+        invalid = pd.Series(False, index=df.index)
 
         for rule in self.quality_rules:
             try:
@@ -155,7 +156,11 @@ class DataQualityValidator:
                         "of records"
                     )
 
-                passed_records = int(result.fillna(False).sum())
+                if not result.index.equals(df.index):
+                    raise ValueError('Rule index does not match dataset')
+                passed = result.fillna(False).astype(bool)
+                invalid |= ~passed
+                passed_records = int(passed.sum())
                 failed_records = len(df) - passed_records
                 pass_rate = (
                     (passed_records / len(df)) * 100
@@ -180,6 +185,7 @@ class DataQualityValidator:
                 )
 
             except Exception as exc:
+                invalid[:] = True
                 if rule.critical:
                     critical_failures += 1
 
@@ -198,10 +204,12 @@ class DataQualityValidator:
                 )
 
         failed_rules = sum(
-            1 for rule in results if rule["failed_records"] > 0
+            1 for rule in results if rule["status"] == "FAIL"
         )
 
         return {
+            "total_records": len(df),
+            "invalid_records": int(invalid.sum()),
             "total_rules": len(results),
             "failed_rules": failed_rules,
             "critical_failures": critical_failures,
