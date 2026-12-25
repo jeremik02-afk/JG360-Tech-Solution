@@ -108,7 +108,7 @@ python -m src.generate_dataset --rows 10000
 python -m src.run_local
 ```
 
-El flujo usa datos sintéticos y genera CSV limpios, estadísticas por canal y un informe JSON de calidad. GitHub Actions ejecuta las mismas comprobaciones. La ruta local no toca bases de datos externas. Los módulos AWS, Spark y Terraform son áreas de desarrollo pendientes, no despliegues activos.
+El flujo usa datos sintéticos y genera CSV limpios, estadísticas por canal y un informe JSON de calidad. GitHub Actions ejecuta las mismas comprobaciones. La ruta local no toca bases de datos externas. La arquitectura distribuida incluye un ETL PySpark, módulos Terraform de S3, IAM, Glue y Athena, y consultas SQL para Gold. Consulta la [guía de ejecución cloud](docs/operations/cloud-runbook.md). La infraestructura no se ha desplegado en AWS.
 
 ## Configuración de MongoDB
 
