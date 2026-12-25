@@ -110,6 +110,16 @@ python -m src.run_local
 
 El flujo usa datos sintéticos y genera CSV limpios, estadísticas por canal y un informe JSON de calidad. GitHub Actions ejecuta las mismas comprobaciones. La ruta local no toca bases de datos externas. La arquitectura distribuida incluye un ETL PySpark, módulos Terraform de S3, IAM, Glue y Athena, y consultas SQL para Gold. Consulta la [guía de ejecución cloud](docs/operations/cloud-runbook.md). La infraestructura no se ha desplegado en AWS.
 
+## Arquitectura AWS (documentación técnica)
+
+- [Mapa de servicios y diagrama](docs/aws/aws-service-map.md)
+- [Diseño del Data Lake, esquema e idempotencia](docs/data/data-lake-design.md)
+- [Runbook AWS: validación, planificación y operación](docs/operations/cloud-runbook.md)
+- [Seguridad, responsabilidades y límites](docs/security/cloud-security.md)
+- [Consulta SQL de Athena](aws/athena/queries/channel_summary.sql)
+
+GitHub Actions valida Spark 3.5.4, el servicio MongoDB desechable y los módulos Terraform de dev/prod, sin credenciales AWS. La preparación no implica despliegue ni uso de recursos cloud.
+
 ## Configuración de MongoDB
 
 Este proyecto lee la URI de conexión a MongoDB desde la variable de entorno
