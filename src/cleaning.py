@@ -44,17 +44,8 @@ def remove_duplicates(df):
     id_trans_before = df[df.duplicated(subset=["id_transaccion"], keep="first")]
     print(id_trans_before.shape[0])
     print("limpieza de id_transaccion duplicados...")
-    while id_trans_before.shape[0] != 0:
-        df = df.drop_duplicates(subset=["id_transaccion"], keep="first")
-        id_trans_after = df[df.duplicated(subset=["id_transaccion"], keep="first")]
-        print(
-            "se eliminaron ",
-            id_trans_before.shape[0] - id_trans_after.shape[0],
-            " filas duplicadas en id_transaccion",
-        )
-    else:
-        print("no hay duplicados en id_transaccion")
-
+    df = df.drop_duplicates(subset=["id_transaccion"], keep="first")
+    print("IDs duplicados eliminados:", len(id_trans_before))
     return df
 
 
@@ -131,8 +122,8 @@ def clean_date(df):
     print(df["fecha"].head(15))
 
     df["fecha"] = pd.to_datetime(
-        df["fecha"], format="mixed", dayfirst=True, errors="coerce"
-    )
+        df["fecha"], format="%Y-%m-%d", errors="coerce"
+    ).fillna(pd.to_datetime(df["fecha"], format="%d/%m/%Y", errors="coerce"))
     print("\nTipo de fecha después de la conversión", df["fecha"].dtype)
 
     date_failed = df["fecha"].isnull().sum()

@@ -22,8 +22,8 @@ Sigue estos pasos para levantar el entorno de desarrollo en tu máquina.
 ### 1. Clonar el repositorio
 
 ```bash
-git clone https://gitlab.com/big-data-itse/novapay-bigdata.git
-cd novapay-bigdata
+git clone https://github.com/jeremik02-afk/JG360-Tech-Solution.git
+cd JG360-Tech-Solution
 ```
 
 ### 2. Crear el entorno virtual
@@ -98,6 +98,17 @@ Para salir del entorno virtual en cualquier momento, ejecuta:
 ```bash
 deactivate
 ```
+
+## Demo local reproducible (sin MongoDB)
+
+```bash
+python -m pip install -r requirements-ci.txt
+python -m pytest -q
+python -m src.generate_dataset --rows 10000
+python -m src.run_local
+```
+
+El flujo usa datos sintéticos y genera CSV limpios, estadísticas por canal y un informe JSON de calidad. GitHub Actions ejecuta las mismas comprobaciones. La ruta local no toca bases de datos externas. Los módulos AWS, Spark y Terraform son áreas de desarrollo pendientes, no despliegues activos.
 
 ## Configuración de MongoDB
 
